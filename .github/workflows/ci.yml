@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build-and-test:
+    name: C++20 Coroutine Reactor (${{ matrix.label }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - label: Ubuntu Linux (GCC C++20)
+            os: ubuntu-latest
+            cc: gcc
+            cxx: g++
+          - label: Ubuntu Linux (Clang C++20)
+            os: ubuntu-latest
+            cc: clang
+            cxx: clang++
+          - label: Windows Server (MSVC C++20)
+            os: windows-latest
+            cc: ""
+            cxx: ""
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Configure CMake (C++20)
+        env:
+          CC: ${{ matrix.cc }}
+          CXX: ${{ matrix.cxx }}
+        run: cmake -B build -DCMAKE_BUILD_TYPE=Release
+
+      - name: Build library & test suite
+        run: cmake --build build --config Release --parallel
+
+      - name: Execute C++20 coroutine, timing-wheel & loopback socket tests
+        run: ./build/coro_http_test
+        if: runner.os == 'Linux'
+
+      - name: Execute C++20 coroutine, timing-wheel & loopback socket tests (Windows)
+        run: ctest --test-dir build -C Release --verbose --output-on-failure
+        if: runner.os == 'Windows'
