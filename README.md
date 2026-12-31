@@ -1,6 +1,7 @@
 # `coro-http-reactor`
 
-[![CI](https://github.com/luck-tian/coro-http-reactor/actions/workflows/ci.yml/badge.svg)](https://github.com/luck-tian/coro-http-reactor/actions/workflows/ci.yml)
+[![CI](https://github.com/htianlabs/coro-http-reactor/actions/workflows/ci.yml/badge.svg)](https://github.com/htianlabs/coro-http-reactor/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/htianlabs/coro-http-reactor?color=brightgreen)](https://github.com/htianlabs/coro-http-reactor/releases)
 [![C++20](https://img.shields.io/badge/Standard-C%2B%2B20-blue.svg)](./CMakeLists.txt)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
 
